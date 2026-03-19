@@ -1,0 +1,22 @@
+tools:
+  crm:
+    read: "crm.read"
+    write: "crm.write"
+  email:
+    draft: "email.draft"
+    send: "email.send"
+  calendar:
+    read: "calendar.read"
+    write: "calendar.write"
+  analytics:
+    read: "analytics.read"
+  ads:
+    read: "ads.read"
+    write: "ads.write"
+  web_research:
+    read: "web.read"
+policies:
+  scaled_send_threshold:
+    emails_per_day: 50
+  default_permissions:
+    forbidden_by_default: ["email.send", "crm.write", "ads.write", "calendar.write"]

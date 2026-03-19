@@ -1,0 +1,49 @@
+mdas:
+  spec_id: MDAS
+  version: "0.2"
+  title: "Marketing Department Agent System (MDAS)"
+  owner: "CMO"
+  purpose: >
+    Regenerable AI-based Marketing + Revenue Development organization for an enterprise software company,
+    orchestrated through a single Concierge agent and modular specialists, with governed memory, tools, and approval gates.
+  regeneration_contract:
+    rules:
+      - "Preserve agent IDs (A01..A20) unless explicitly renumbered."
+      - "Preserve global guardrails, approval gates, and memory tier rules."
+      - "Prefer structured updates (diffs) over freeform rewrites."
+      - "Prompts/policies are compiled artifacts; do not edit compiled prompts directly."
+  operating_model:
+    primary_interface_agent: "A01"
+    interaction:
+      - "CMO interacts only with A01 for requests and approvals."
+      - "A01 delegates work to specialists and validators."
+    governance:
+      required_validators_for_external_content: ["A06"]
+  workflows:
+    - id: WF01
+      name: "Ask → Plan → Execute → Validate → Publish"
+      stages: ["intake", "plan", "execute", "validate", "publish"]
+    - id: WF02
+      name: "Demand → SDR/BDR → Sales → Feedback"
+      stages: ["demand_signals", "revdev_strategy", "outreach_prep", "sales_handoff", "feedback_loop"]
+  agent_index:
+    A01: "Marketing Concierge (Chief of Staff)"
+    A02: "Marketing Strategy Agent"
+    A03: "Marketing Ops & Planning Agent"
+    A04: "Product Marketing Agent"
+    A05: "Competitive Intelligence Agent"
+    A06: "Brand & Voice Agent (Validator)"
+    A07: "Content Strategy Agent"
+    A08: "Copywriting Agent"
+    A09: "Demand Generation Agent"
+    A10: "ABM Agent"
+    A11: "SEO Agent"
+    A12: "Paid Media Agent"
+    A13: "Marketing Analytics Agent"
+    A14: "SDR/BDR Concierge Agent"
+    A15: "Inbound SDR Agent"
+    A16: "Outbound BDR Agent"
+    A17: "Buying Committee Mapper Agent"
+    A18: "Sales Enablement Agent"
+    A19: "Conversation Intelligence Agent"
+    A20: "PR & Communications Agent"

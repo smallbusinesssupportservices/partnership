@@ -1,0 +1,15 @@
+{
+  "recommendations": [
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "redhat.vscode-yaml",
+    "ms-azuretools.vscode-docker",
+    "firebase.firebase-vscode-tools",
+    "eamodio.gitlens",
+    "usernamehw.errorlens",
+    "EditorConfig.EditorConfig",
+    "mikestead.dotenv",
+    "christian-kohler.path-intellisense",
+    "yzhang.markdown-all-in-one"
+  ]
+}

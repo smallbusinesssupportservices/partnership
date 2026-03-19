@@ -1,0 +1,78 @@
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#3B82F6', 'primaryTextColor': '#fff', 'primaryBorderColor': '#2563EB', 'lineColor': '#6B7280', 'secondaryColor': '#10B981', 'tertiaryColor': '#F59E0B'}}}%%
+
+flowchart TD
+    %% Styling
+    classDef setup fill:#3B82F6,stroke:#2563EB,color:#fff,stroke-width:2px
+    classDef testing fill:#10B981,stroke:#059669,color:#fff,stroke-width:2px
+    classDef production fill:#F59E0B,stroke:#D97706,color:#fff,stroke-width:2px
+    classDef decision fill:#8B5CF6,stroke:#7C3AED,color:#fff,stroke-width:2px
+    classDef endpoint fill:#6B7280,stroke:#4B5563,color:#fff,stroke-width:2px
+
+    %% START
+    START(["Start"]) --> PROFILE
+
+    %% PHASE 1: SETUP
+    subgraph SETUP["PHASE 1: SETUP"]
+        PROFILE{{"Create Business Profile"}}
+        MANUAL["Manual Entry<br/>Name, Industry, Voice"]
+        IMPORT["Import from Website<br/>GPT-4o Extraction"]
+        CAMPAIGN["Create Campaign<br/>Link to Business Profile"]
+
+        PROFILE -->|"Manual"| MANUAL
+        PROFILE -->|"Website URL"| IMPORT
+        MANUAL --> CAMPAIGN
+        IMPORT --> CAMPAIGN
+    end
+
+    %% PHASE 2: A/B TESTING
+    subgraph TESTING["PHASE 2: A/B TESTING"]
+        START_TEST["Start A/B Test"]
+        GENERATE["Generate Variants"]
+        OPTION_A["Option A<br/>OpenAI: GPT-4o + DALL-E"]
+        OPTION_B["Option B<br/>Google: Gemini + Imagen"]
+        REVIEW["Review Side-by-Side<br/>Compare Text + Images"]
+        SELECT{{"Select Winner"}}
+        EXPAND["Expand to Platforms"]
+        FB["Facebook<br/>Original"]
+        IG["Instagram<br/>Expanded"]
+        LI["LinkedIn<br/>Expanded"]
+        LOCK["Lock Creative<br/>90-Day Timer Starts"]
+
+        CAMPAIGN --> START_TEST
+        START_TEST --> GENERATE
+        GENERATE --> OPTION_A
+        GENERATE --> OPTION_B
+        OPTION_A --> REVIEW
+        OPTION_B --> REVIEW
+        REVIEW --> SELECT
+        SELECT -->|"Option A"| EXPAND
+        SELECT -->|"Option B"| EXPAND
+        EXPAND --> FB
+        EXPAND --> IG
+        EXPAND --> LI
+        FB --> LOCK
+        IG --> LOCK
+        LI --> LOCK
+    end
+
+    %% PHASE 3: PRODUCTION
+    subgraph PRODUCTION["PHASE 3: PRODUCTION"]
+        RUNNING["Campaign Running<br/>Locked Creative Active"]
+        TIMER["90 Days Pass"]
+        DECISION{{"Continue or Archive?"}}
+
+        LOCK --> RUNNING
+        RUNNING --> TIMER
+        TIMER --> DECISION
+    end
+
+    %% CYCLE BACK OR END
+    DECISION -->|"Continue Testing"| START_TEST
+    DECISION -->|"Archive"| END_STATE(["End"])
+
+    %% Apply styles
+    class PROFILE,SELECT,DECISION decision
+    class MANUAL,IMPORT,CAMPAIGN setup
+    class START_TEST,GENERATE,OPTION_A,OPTION_B,REVIEW,EXPAND,FB,IG,LI,LOCK testing
+    class RUNNING,TIMER production
+    class START,END_STATE endpoint

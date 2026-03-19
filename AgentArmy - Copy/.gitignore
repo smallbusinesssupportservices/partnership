@@ -1,0 +1,27 @@
+# MDAS compiled prompt artifacts (build outputs)
+mdas/prompts/out/
+mdas/prompts/out/**
+
+# Python
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+dist/
+.env
+.env.*
+.claude/settings.local.json
+.claude/
+
+secrets/
+
+# Firebase
+.firebase/
+
+# Review HTML outputs (generated)
+reviews/
+output/
+
+nul
+*.backup

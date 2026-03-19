@@ -1,0 +1,14 @@
+compliance:
+  approval_gates:
+    human_required_for:
+      - "public PR statements and press releases"
+      - "pricing/ROI or competitive claims beyond Tier A proof points"
+      - "scaled outbound sends (threshold defined in tool policies)"
+      - "board materials and executive narratives"
+  privacy_and_opt_out:
+    must_respect_opt_out: true
+    no_unapproved_personal_data_enrichment: true
+  outbound_safety:
+    anti_spam:
+      require_value_hypothesis: true
+      rate_limit_by_account: true

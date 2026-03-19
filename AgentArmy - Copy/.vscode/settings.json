@@ -1,0 +1,5 @@
+{
+  "typescript.tsdk": "runtime/node_modules/typescript/lib",
+  "typescript.enablePromptUseWorkspaceTsdk": true,
+  "chatgpt.runCodexInWindowsSubsystemForLinux": true
+}

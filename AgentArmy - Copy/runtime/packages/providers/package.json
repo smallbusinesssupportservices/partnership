@@ -1,0 +1,30 @@
+{
+  "name": "@agentarmy/providers",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "echo \"lint:TODO\"",
+    "test": "echo \"test:TODO\"",
+    "format": "echo \"format:TODO\""
+  },
+  "dependencies": {
+    "@agentarmy/shared": "0.0.0",
+    "@google-cloud/aiplatform": "^3.0.0",
+    "@google/generative-ai": "^0.21.0",
+    "openai": "^4.68.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  }
+}

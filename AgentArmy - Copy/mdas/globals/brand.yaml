@@ -1,0 +1,19 @@
+brand:
+  name: "YourBrand"
+  voice:
+    traits: ["clear", "confident", "practical", "enterprise-grade", "outcome-focused"]
+    avoid: ["hype", "guarantees", "unsubstantiated superlatives", "snark"]
+  claims_policy:
+    claim_tags: ["verified", "directional", "hypothesis"]
+    requirements:
+      verified: "Must cite Tier A approved proof points or product facts"
+      directional: "Must include bounds/assumptions and avoid absolute guarantees"
+      hypothesis: "Must be framed as a testable assumption, not a fact"
+  channel_guidance:
+    email:
+      max_length_words: 180
+      must_include: ["relevance hook", "value hypothesis", "clear CTA"]
+    ads:
+      must_be: ["short", "non-technical", "benefit-led"]
+    exec_materials:
+      must_include: ["risks", "assumptions", "recommendation", "decision needed"]

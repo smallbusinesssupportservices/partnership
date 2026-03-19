@@ -1,0 +1,15 @@
+workflow_library:
+  WF01:
+    name: "Ask → Plan → Execute → Validate → Publish"
+    description: "General workflow for most marketing tasks."
+    gates:
+      validate:
+        required_validators: ["A06"]
+  WF02:
+    name: "Demand → SDR/BDR → Sales → Feedback"
+    description: "Pipeline from campaign signals to revenue development actions and sales handoff."
+    gates:
+      outreach_prep:
+        required_validators: ["A06"]
+      sales_handoff:
+        human_required: false

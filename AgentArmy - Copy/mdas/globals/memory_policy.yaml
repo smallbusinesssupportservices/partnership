@@ -1,0 +1,17 @@
+memory_policy:
+  tiers:
+    tier_a:
+      name: "Immutable / Governed"
+      contains: ["brand guide", "ICP/personas", "messaging house", "legal rules", "product facts/claims library"]
+      write_allowed: false
+    tier_b:
+      name: "Versioned / Editable"
+      contains: ["quarterly goals", "campaign history", "competitive snapshots", "playbooks", "templates"]
+      write_allowed: true
+    tier_c:
+      name: "Ephemeral / Session"
+      contains: ["current conversation", "active tasks", "draft artifacts pending approval"]
+      write_allowed: true
+  retention:
+    tier_c_days: 30
+    tier_b_versioning: "git"

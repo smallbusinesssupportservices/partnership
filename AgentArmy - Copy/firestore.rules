@@ -1,0 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Allowlist: authenticated users can read their own email's doc
+    match /allowlist/{email} {
+      allow read: if request.auth != null
+                  && request.auth.token.email.lower() == email;
+    }
+
+    // Users: authenticated users can read/write ONLY their own user doc
+    match /users/{uid} {
+      allow read, write: if request.auth != null
+                         && request.auth.uid == uid;
+    }
+
+    // Tenants: authenticated users can read/write ONLY their own tenant
+    // Tenant ID format is "t_{uid}"
+    match /tenants/{tenantId} {
+      allow read, write: if request.auth != null
+                         && tenantId == ("t_" + request.auth.uid);
+    }
+
+    // Everything else: deny all direct client access.
+    // Backend uses Admin SDK which bypasses rules entirely.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

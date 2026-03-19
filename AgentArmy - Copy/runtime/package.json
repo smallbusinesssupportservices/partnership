@@ -1,0 +1,29 @@
+{
+  "name": "agentarmy-runtime",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "infra/*",
+    "web"
+  ],
+  "engines": {
+    "node": ">=20.11.0",
+    "npm": ">=10"
+  },
+  "scripts": {
+    "install:all": "npm install",
+    "typecheck": "npm run --workspaces typecheck",
+    "lint": "npm run --workspaces lint",
+    "test": "npm run --workspaces test",
+    "format": "npm run --workspaces format"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.8",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.6.0"
+  }
+}
