@@ -1,5 +1,24 @@
 # partnership
 
+## Mission Statement (TBD)
+
+**Unified platform for AI-powered marketing content generation and landing page creation.**
+
+This repo merges two complementary systems:
+- **PageForge**: AI-driven landing page generator (Python/FastAPI with CrewAI orchestration)
+- **AgentArmy**: Multi-tenant marketing content platform (TypeScript/React with A/B testing and multi-platform publishing)
+
+**Goal**: Create a seamless unified app where users can:
+1. Generate landing pages via AI
+2. Create and A/B test marketing content
+3. Publish to multiple platforms
+4. Track performance metrics
+5. Manage campaigns end-to-end
+
+**Current Status**: Discovery phase - API mapping, hosting strategy, and architectural decisions in progress.
+
+---
+
 ## Team Coordination
 
 ### How to Stay Synchronized
