@@ -105,7 +105,7 @@ git branch --contains {filename}  # See which branches touched it
 ## Git Workflow
 
 ### Working Branch
-- **Current branch:** `update/ghl`
+- **Current branch:** `chore/project-discovery-and-standards`
 - **Instant rollback:** `git revert <commit>` or `git checkout main`
 
 ### Create Branch
