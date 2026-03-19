@@ -1,0 +1,31 @@
+find_competitors:
+  description: >
+    Search for competitor businesses in the {trade} profession within {zip_code}.
+    Use the Google Places API to find competitors with websites.
+    Return only businesses with websites. Prefer locally owned businesses over national chains.
+  expected_output: >
+    List of competitors with name, website domain, rating, and review count.
+  agent: competitor_finder
+
+collect_competitor_profiles:
+  description: >
+    For each competitor discovered, extract structured website intelligence by
+    running the website extraction pipeline. Collect all website profiles into
+    a single dataset. Skip competitors where extraction fails gracefully.
+  expected_output: >
+    Aggregated list of competitor profiles, each with domain and website_profile data.
+  agent: competitor_profile_collector
+  context:
+    - find_competitors
+
+analyze_industry_patterns:
+  description: >
+    Analyze all collected competitor website profiles to identify common patterns
+    in website structure, messaging, trust signals, calls-to-action, design choices,
+    and contact methods. Focus on frequency and consistency across competitors.
+    Return patterns ranked by prevalence.
+  expected_output: >
+    Industry pattern analysis with common structures, service patterns, trust signals, CTA strategies, design trends, and contact method patterns.
+  agent: industry_pattern_analyzer
+  context:
+    - collect_competitor_profiles

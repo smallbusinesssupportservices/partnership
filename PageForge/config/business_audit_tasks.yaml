@@ -1,0 +1,95 @@
+perform_business_audit:
+  description: >
+    Conduct a comprehensive business audit for the provided company.
+
+    STEP 1: DOMAIN VERIFICATION
+    - Extract domain from website URL
+    - Use WHOIS lookup to determine domain creation date
+    - Identify registrar and expiration date
+
+    STEP 2: BUSINESS REGISTRATION
+    - Search Georgia LLC registry for the business
+    - Check registration status (Active/Inactive)
+    - Check for parent company or DBA registrations
+
+    STEP 3: WEBSITE & PRESENCE
+    - Verify website reachability and HTTPS status
+    - Search Google Places for business listing
+    - Capture rating, review count, business hours
+    - Identify presence on Facebook, Instagram, LinkedIn
+
+    STEP 4: BUSINESS CLASSIFICATION
+    - Determine primary trade/profession (NAICS code)
+    - Identify secondary trade if applicable
+    - Use for competitor discovery
+
+    STEP 5: COMPETITIVE ANALYSIS
+    - Discover 3+ competitors in same trade/location
+    - Analyze competitor ratings and web presence
+
+    STEP 6: EMAIL & CONTACT VERIFICATION
+    - Discover business email address from domain
+    - Verify email deliverability and risk level
+    - Check email registration across online services
+
+    STEP 7: SYNTHESIS & ASSESSMENT
+    - Analyze credibility indicators and risk factors
+    - Generate overall legitimacy score (0-100)
+    - Flag any red flags or concerns
+
+  expected_output: >
+    A comprehensive JSON audit report with the following structure:
+
+    {
+      "business_name": "Company Name",
+      "website_url": "https://example.com",
+      "audit_status": "complete",
+      "domain_signals": {
+        "domain": "example.com",
+        "domain_created": "2015-03-10",
+        "domain_age_years": 9,
+        "registrar": "GoDaddy",
+        "expiration_date": "2025-03-10"
+      },
+      "registration_signals": {
+        "llc_found": true,
+        "llc_status": "Active",
+        "llc_registered_name": "Company LLC",
+        "parent_company": null
+      },
+      "website_signals": {
+        "website_reachable": true,
+        "http_code": 200,
+        "https_enabled": true
+      },
+      "google_signals": {
+        "google_business_found": true,
+        "rating": 4.7,
+        "review_count": 128,
+        "address": "123 Main St, Atlanta, GA"
+      },
+      "social_signals": {
+        "facebook_found": true,
+        "instagram_found": true,
+        "linkedin_found": true
+      },
+      "email_signals": {
+        "email_found": true,
+        "email_address": "contact@example.com",
+        "email_verified": true,
+        "email_risk": "low"
+      },
+      "competitor_signals": {
+        "competitors_found": 5,
+        "average_rating": 4.5,
+        "market_analysis": "Competitive market with established players"
+      },
+      "risk_assessment": {
+        "red_flags": [],
+        "cautions": [],
+        "credibility_score": 85,
+        "overall_assessment": "Established, legitimate business"
+      }
+    }
+
+  agent: business_audit_analyst

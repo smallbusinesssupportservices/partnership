@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PageForge Admin</title>
+    <style>
+        /* Reset */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Base styles */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: #1f2937;
+            background: #f9fafb;
+            line-height: 1.6;
+        }
+
+        /* Auth form */
+        .auth-wrap {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #f9fafb;
+        }
+
+        .auth-card {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 40px;
+            width: 360px;
+            text-align: center;
+        }
+
+        .auth-card h2 {
+            font-size: 1.25rem;
+            margin-bottom: 8px;
+        }
+
+        .auth-card p {
+            color: #6b7280;
+            font-size: 0.9rem;
+            margin-bottom: 24px;
+        }
+
+        .auth-card input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            font-size: 1rem;
+            margin-bottom: 12px;
+            font-family: inherit;
+        }
+
+        .auth-card input:focus {
+            outline: none;
+            border-color: #1f2937;
+            box-shadow: 0 0 0 2px rgba(31, 41, 55, 0.1);
+        }
+
+        .auth-card button {
+            width: 100%;
+            padding: 10px;
+            background: #1f2937;
+            color: #f9fafb;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .auth-card button:hover {
+            background: #111827;
+        }
+
+        /* Admin header */
+        header {
+            background: #1f2937;
+            color: #f9fafb;
+            padding: 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        header .time {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        /* Stats row */
+        .stats-row {
+            display: flex;
+            gap: 16px;
+            padding: 24px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 16px 24px;
+            min-width: 120px;
+            text-align: center;
+            flex: 1;
+            min-width: 100px;
+        }
+
+        .stat-card strong {
+            font-size: 1.8rem;
+            display: block;
+            margin-top: 8px;
+            color: #1f2937;
+        }
+
+        .stat-card.draft-card strong {
+            color: #92400e;
+        }
+
+        .stat-card.ready-card strong {
+            color: #065f46;
+        }
+
+        .stat-card.sent-card strong {
+            color: #1e40af;
+        }
+
+        /* Filter nav */
+        .filter-bar {
+            padding: 0 24px 16px;
+            display: flex;
+            gap: 8px;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+
+        .filter-bar a {
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid #e5e7eb;
+            background: #fff;
+            color: #374151;
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+        }
+
+        .filter-bar a:hover {
+            border-color: #1f2937;
+            background: #f3f4f6;
+        }
+
+        .filter-bar a.active {
+            background: #1f2937;
+            color: #f9fafb;
+            border-color: #1f2937;
+        }
+
+        /* Table */
+        .table-wrap {
+            padding: 0 24px 40px;
+            overflow-x: auto;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        thead {
+            background: #f3f4f6;
+        }
+
+        th {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 10px 14px;
+            text-align: left;
+            color: #6b7280;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 12px 14px;
+            border-top: 1px solid #e5e7eb;
+            font-size: 0.9rem;
+            vertical-align: middle;
+        }
+
+        tbody tr:hover td {
+            background: #f9fafb;
+        }
+
+        td strong {
+            display: block;
+            color: #1f2937;
+        }
+
+        td small {
+            display: block;
+            color: #6b7280;
+            font-size: 0.8rem;
+        }
+
+        /* Status badges */
+        .badge {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge-draft {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-ready {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge-sent {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        /* Table links */
+        td a {
+            color: #1e40af;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        td a:hover {
+            text-decoration: underline;
+        }
+
+        /* Action buttons */
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .btn-delete {
+            padding: 4px 10px;
+            background: #ef4444;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-delete:hover {
+            background: #dc2626;
+        }
+
+        .btn-restore {
+            padding: 4px 10px;
+            background: #10b981;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-restore:hover {
+            background: #059669;
+        }
+
+        /* Empty state */
+        .empty-msg {
+            text-align: center;
+            padding: 40px 20px;
+            color: #6b7280;
+        }
+
+        /* Footer */
+        footer {
+            background: #f9fafb;
+            border-top: 1px solid #e5e7eb;
+            padding: 16px 24px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #9ca3af;
+        }
+    </style>
+</head>
+<body>
+{% if auth_failed %}
+    <!-- Unauthenticated -->
+    <div class="auth-wrap">
+        <div class="auth-card">
+            <h2>PageForge Admin</h2>
+            <p>Enter your API key to continue</p>
+            <form method="GET" action="/admin">
+                <input type="password" name="key" placeholder="API Key" autofocus required>
+                <button type="submit">Unlock</button>
+            </form>
+        </div>
+    </div>
+{% else %}
+    <!-- Authenticated -->
+    <header>
+        <h1>🚀 PageForge Admin</h1>
+        <div class="time">{{ now.strftime('%Y-%m-%d %H:%M') }}</div>
+    </header>
+
+    <!-- Stats -->
+    <section class="stats-row">
+        <div class="stat-card">
+            <div>Total Pages</div>
+            <strong>{{ summary.total }}</strong>
+        </div>
+        <div class="stat-card draft-card">
+            <div>Draft</div>
+            <strong>{{ summary.draft }}</strong>
+        </div>
+        <div class="stat-card ready-card">
+            <div>Ready</div>
+            <strong>{{ summary.ready }}</strong>
+        </div>
+        <div class="stat-card sent-card">
+            <div>Sent</div>
+            <strong>{{ summary.sent }}</strong>
+        </div>
+    </section>
+
+    <!-- Filter nav -->
+    <nav class="filter-bar">
+        <a href="/admin?key={{ api_key }}"
+           class="{% if not status_filter %}active{% endif %}">All</a>
+        <a href="/admin?key={{ api_key }}&status=draft"
+           class="{% if status_filter == 'draft' %}active{% endif %}">Draft</a>
+        <a href="/admin?key={{ api_key }}&status=ready"
+           class="{% if status_filter == 'ready' %}active{% endif %}">Ready</a>
+        <a href="/admin?key={{ api_key }}&status=sent"
+           class="{% if status_filter == 'sent' %}active{% endif %}">Sent</a>
+        <a href="javascript:toggleDeletedView()" id="deleted-toggle">Deleted</a>
+    </nav>
+
+    <!-- Pages table -->
+    <section class="table-wrap">
+        <div id="active-pages-view">
+            {% if pages %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Business</th>
+                        <th>Status</th>
+                        <th>Variant</th>
+                        <th>Competitors</th>
+                        <th>Cost</th>
+                        <th>Created</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for page in pages %}
+                    <tr>
+                        <td>
+                            <strong>{{ page.business_name }}</strong>
+                            <small>{{ page.external_id }}</small>
+                        </td>
+                        <td><span class="badge badge-{{ page.status }}">{{ page.status }}</span></td>
+                        <td>{{ page.variant_id or '—' }}</td>
+                        <td>{{ page.competitors_analyzed if page.competitors_analyzed is not none else '—' }}</td>
+                        <td>{{ '%.4f'|format(page.generation_cost|float) if page.generation_cost else '—' }}</td>
+                        <td>{{ page.created_at[:16] if page.created_at else '—' }}</td>
+                        <td>
+                            <div class="action-buttons">
+                                {% if page.slug %}
+                                <a href="/pages/{{ page.slug }}" target="_blank" rel="noopener">View</a>
+                                {% endif %}
+                                <button class="btn-delete" onclick="deleteRecord('{{ page.external_id }}', '{{ page.business_name }}', '{{ api_key }}')">Delete</button>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p class="empty-msg">No pages found{% if status_filter %} with status "{{ status_filter }}"{% endif %}.</p>
+            {% endif %}
+        </div>
+
+        <!-- Deleted pages view (hidden by default) -->
+        <div id="deleted-pages-view" style="display: none;">
+            <div id="deleted-pages-content">Loading deleted pages...</div>
+        </div>
+    </section>
+
+    <footer>PageForge &mdash; {{ now.year }}</footer>
+{% endif %}
+
+<script>
+let viewingDeleted = false;
+const apiKey = '{{ api_key }}';
+
+function deleteRecord(externalId, businessName, apiKey) {
+    if (!confirm(`Delete "${businessName}"? This cannot be undone.`)) {
+        return;
+    }
+
+    fetch(`/api/v1/pages/${externalId}`, {
+        method: 'DELETE',
+        headers: {
+            'Authorization': `Bearer ${apiKey}`
+        }
+    })
+    .then(response => {
+        if (response.status === 204) {
+            // Reload the page to reflect the deletion
+            window.location.reload();
+        } else if (response.status === 404) {
+            alert('Page not found');
+        } else {
+            alert('Failed to delete page');
+        }
+    })
+    .catch(error => {
+        console.error('Delete error:', error);
+        alert('Error deleting page');
+    });
+}
+
+function toggleDeletedView() {
+    const activeView = document.getElementById('active-pages-view');
+    const deletedView = document.getElementById('deleted-pages-view');
+    const toggle = document.getElementById('deleted-toggle');
+
+    if (viewingDeleted) {
+        // Switch back to active pages
+        activeView.style.display = 'block';
+        deletedView.style.display = 'none';
+        toggle.classList.remove('active');
+        viewingDeleted = false;
+    } else {
+        // Switch to deleted pages
+        activeView.style.display = 'none';
+        deletedView.style.display = 'block';
+        toggle.classList.add('active');
+        viewingDeleted = true;
+        loadDeletedPages();
+    }
+}
+
+function loadDeletedPages() {
+    const content = document.getElementById('deleted-pages-content');
+
+    fetch('/admin/deleted/pages?limit=50&offset=0', {
+        headers: {
+            'Authorization': `Bearer ${apiKey}`
+        }
+    })
+    .then(response => {
+        if (response.status === 403) {
+            content.innerHTML = '<p class="empty-msg">Authentication failed</p>';
+            return;
+        }
+        return response.json();
+    })
+    .then(data => {
+        if (!data.deleted_pages || data.deleted_pages.length === 0) {
+            content.innerHTML = '<p class="empty-msg">No deleted pages found.</p>';
+            return;
+        }
+
+        let html = `<table>
+            <thead>
+                <tr>
+                    <th>Business</th>
+                    <th>Status</th>
+                    <th>Variant</th>
+                    <th>Competitors</th>
+                    <th>Cost</th>
+                    <th>Created</th>
+                    <th>Deleted</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>`;
+
+        data.deleted_pages.forEach(page => {
+            const status = page.status || 'unknown';
+            const cost = page.generation_cost ? (parseFloat(page.generation_cost).toFixed(4)) : '—';
+            const created = page.created_at ? page.created_at.slice(0, 16) : '—';
+            const deleted = page.deleted_at ? page.deleted_at.slice(0, 16) : '—';
+            const variant = page.variant_id || '—';
+            const competitors = page.competitors_analyzed !== null ? page.competitors_analyzed : '—';
+
+            html += `<tr>
+                <td>
+                    <strong>${escapeHtml(page.business_name)}</strong>
+                    <small>${escapeHtml(page.external_id)}</small>
+                </td>
+                <td><span class="badge badge-${status}">${status}</span></td>
+                <td>${variant}</td>
+                <td>${competitors}</td>
+                <td>${cost}</td>
+                <td>${created}</td>
+                <td>${deleted}</td>
+                <td>
+                    <div class="action-buttons">
+                        ${page.slug ? `<a href="/pages/${page.slug}" target="_blank" rel="noopener">View</a>` : ''}
+                        <button class="btn-restore" onclick="restoreRecord('${page.external_id}', '${escapeHtml(page.business_name)}', '${apiKey}')">Restore</button>
+                    </div>
+                </td>
+            </tr>`;
+        });
+
+        html += '</tbody></table>';
+        content.innerHTML = html;
+    })
+    .catch(error => {
+        console.error('Error loading deleted pages:', error);
+        content.innerHTML = '<p class="empty-msg">Error loading deleted pages</p>';
+    });
+}
+
+function restoreRecord(externalId, businessName, apiKey) {
+    if (!confirm(`Restore "${businessName}"?`)) {
+        return;
+    }
+
+    fetch(`/admin/restore/page/${externalId}`, {
+        method: 'POST',
+        headers: {
+            'Authorization': `Bearer ${apiKey}`
+        }
+    })
+    .then(response => {
+        if (response.status === 200) {
+            alert(`"${businessName}" has been restored`);
+            loadDeletedPages();
+        } else if (response.status === 404) {
+            alert('Page not found');
+        } else {
+            alert('Failed to restore page');
+        }
+    })
+    .catch(error => {
+        console.error('Restore error:', error);
+        alert('Error restoring page');
+    });
+}
+
+function escapeHtml(text) {
+    const map = {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+    };
+    return text.replace(/[&<>"']/g, m => map[m]);
+}
+</script>
+</body>
+</html>

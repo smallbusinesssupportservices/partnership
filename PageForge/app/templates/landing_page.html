@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ seo_title }}</title>
+    <meta name="description" content="{{ seo_description }}">
+    <meta name="robots" content="noindex, nofollow">
+    {% if seo.schema_org_type %}
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "{{ seo.schema_org_type }}",
+        "name": "{{ business_name }}",
+        "description": "{{ seo_description }}"
+    }
+    </script>
+    {% endif %}
+    <style>
+        :root {
+            --color-primary: {{ primary_color }};
+            --color-secondary: {{ secondary_color }};
+            --color-accent: {{ accent_color }};
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #1f2937; background: #fff; line-height: 1.6; }
+        .container { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+
+        /* Demo Banner */
+        .demo-banner { background: #fef3c7; border-bottom: 2px solid #f59e0b; padding: 12px 20px; text-align: center; font-size: 14px; color: #92400e; }
+        .demo-banner a { color: #92400e; font-weight: 600; text-decoration: underline; }
+
+        /* Hero */
+        .hero { background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%); color: white; padding: 60px 20px 40px; text-align: center; }
+        .hero-name { font-size: 2rem; font-weight: 700; margin-bottom: 12px; }
+        .hero-tagline { font-size: 1.1rem; opacity: 0.95; margin-bottom: 24px; }
+        .hero-cta { display: inline-block; background: white; color: var(--color-primary); font-weight: 700; padding: 12px 28px; border-radius: 6px; text-decoration: none; margin-right: 12px; margin-bottom: 12px; }
+        .hero-phone { color: white; font-weight: 600; }
+
+        /* Trust Strip */
+        .trust { background: #f0f9ff; border-top: 1px solid #bae6fd; border-bottom: 1px solid #bae6fd; padding: 20px; text-align: center; }
+        .trust-items { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+        .trust-item { font-size: 13px; color: var(--color-primary); font-weight: 500; }
+
+        /* Section */
+        .section { padding: 50px 20px; }
+        .section h2 { font-size: 1.5rem; font-weight: 700; margin-bottom: 20px; }
+
+        /* Services Grid */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        .service-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 20px; }
+        .service-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 8px; color: #111827; }
+        .service-card p { font-size: 0.9rem; color: #6b7280; }
+
+        /* Why Choose Us */
+        .wcu-points { display: grid; gap: 20px; }
+        .wcu-point h3 { font-size: 1rem; font-weight: 600; margin-bottom: 6px; color: var(--color-primary); }
+        .wcu-point p { font-size: 0.9rem; color: #4b5563; }
+
+        /* Social Proof */
+        .testimonials { display: grid; gap: 16px; }
+        .testimonial { background: #f9fafb; border-left: 4px solid var(--color-accent); padding: 16px; border-radius: 4px; }
+        .testimonial-quote { font-style: italic; margin-bottom: 8px; color: #374151; }
+        .testimonial-attr { font-size: 0.85rem; font-weight: 600; color: #6b7280; }
+        .review-summary { padding: 12px 0; color: var(--color-primary); font-weight: 500; }
+
+        /* Final CTA */
+        .final-cta { background: var(--color-primary); color: white; padding: 50px 20px; text-align: center; }
+        .final-cta h2 { margin-bottom: 12px; }
+        .final-cta p { margin-bottom: 20px; opacity: 0.9; }
+        .final-cta-button { display: inline-block; background: white; color: var(--color-primary); font-weight: 700; padding: 14px 36px; border-radius: 8px; text-decoration: none; font-size: 1rem; }
+        .final-cta-button:hover { transform: translateY(-2px); }
+        .urgency { font-size: 0.9rem; margin-top: 12px; opacity: 0.8; }
+
+        /* Footer */
+        .this-could-be { background: #f3f4f6; border-top: 1px solid #e5e7eb; padding: 30px 20px; text-align: center; }
+        .this-could-be h3 { font-size: 1.1rem; margin-bottom: 8px; }
+        .this-could-be p { font-size: 0.9rem; color: #6b7280; margin-bottom: 12px; }
+        .this-could-be a { color: var(--color-primary); font-weight: 600; text-decoration: none; }
+
+        footer { background: #f9fafb; border-top: 1px solid #e5e7eb; padding: 16px 20px; text-align: center; font-size: 0.8rem; color: #9ca3af; }
+
+        /* Stock Photo Sections */
+        .photo-section { width: 100%; overflow: hidden; line-height: 0; }
+        .photo-section img { width: 100%; height: 420px; object-fit: cover; display: block; }
+        .photo-placeholder { background: #f3f4f6; border-top: 2px dashed #d1d5db; border-bottom: 2px dashed #d1d5db; text-align: center; padding: 60px 20px; }
+    </style>
+</head>
+<body>
+
+<!-- Demo Banner -->
+<div class="demo-banner">
+    ✨ This is a demo page created for {{ business_name }} by Small Business Support Services.
+    Want to activate this with your custom domain? <a href="mailto:hello@smallbusinessessupport.services">Contact us</a>
+</div>
+
+<!-- Hero -->
+<div class="hero">
+    <div class="container">
+        <div class="hero-name">{{ business_name }}</div>
+        <div class="hero-tagline">{{ hero.headline or 'Professional Services' }}</div>
+        <a href="mailto:hello@smallbusinessessupport.services" class="hero-cta">{{ hero.cta_primary or 'Get Started' }}</a>
+    </div>
+</div>
+
+<!-- Trust Strip -->
+{% if trust_strip.signals %}
+<div class="trust">
+    <div class="container">
+        <div class="trust-items">
+            {% for signal in trust_strip.signals %}
+            <div class="trust-item">✓ {{ signal }}</div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Hero Image -->
+{% if photo_urls.hero %}
+<div class="photo-section">
+    <img src="{{ photo_urls.hero }}"
+         alt="{{ image_guidance.hero_image or 'Featured image' }}"
+         loading="lazy">
+</div>
+{% elif image_guidance.hero_image %}
+<div class="photo-placeholder">
+    <div class="container">
+        <div style="background: #e5e7eb; border: 1px dashed #9ca3af; padding: 40px; border-radius: 8px;">
+            <div style="font-size: 48px; margin-bottom: 16px;">📷</div>
+            <h3 style="margin: 0 0 8px 0; color: #374151;">Featured Image</h3>
+            <p style="color: #6b7280; max-width: 600px; margin: 8px auto;">
+                <strong>{{ image_guidance.hero_image }}</strong>
+            </p>
+            <p style="margin: 12px auto 0; color: #9ca3af; font-size: 14px;">This space showcases your best work</p>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Services -->
+{% if services %}
+<div class="section">
+    <div class="container">
+        <h2>Our Services</h2>
+        <div class="services-grid">
+            {% for service in services %}
+            <div class="service-card">
+                <h3>{{ service.name or '' }}</h3>
+                <p>{{ service.description or '' }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Service Gallery -->
+{% if photo_urls.services %}
+<div class="photo-section">
+    <img src="{{ photo_urls.services }}"
+         alt="{{ image_guidance.service_images or 'Our services' }}"
+         loading="lazy">
+</div>
+{% elif image_guidance.service_images %}
+<div class="photo-placeholder">
+    <div class="container">
+        <div style="background: #e5e7eb; border: 1px dashed #9ca3af; padding: 40px; border-radius: 8px;">
+            <div style="font-size: 48px; margin-bottom: 16px;">📸</div>
+            <h3 style="margin: 0 0 8px 0; color: #374151;">Service Gallery</h3>
+            <p style="color: #6b7280; max-width: 600px; margin: 8px auto;">
+                <strong>{{ image_guidance.service_images }}</strong>
+            </p>
+            <p style="margin: 12px auto 0; color: #9ca3af; font-size: 14px;">Show your work in action to build customer confidence</p>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Why Choose Us -->
+{% if why_choose.points %}
+<div class="section" style="background: #f9fafb;">
+    <div class="container">
+        <h2>{{ why_choose.headline or 'Why Choose Us' }}</h2>
+        <div class="wcu-points">
+            {% for point in why_choose.points %}
+            <div class="wcu-point">
+                <h3>{{ point.title or '' }}</h3>
+                <p>{{ point.body or '' }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Social Proof -->
+{% if social_proof.testimonials or social_proof.review_summary %}
+<div class="section">
+    <div class="container">
+        <h2>{{ social_proof.headline or 'What Our Customers Say' }}</h2>
+        <div class="testimonials">
+            {% for testimonial in social_proof.testimonials or [] %}
+            <div class="testimonial">
+                <div class="testimonial-quote">"{{ testimonial.quote or '' }}"</div>
+                <div class="testimonial-attr">— {{ testimonial.attribution or '' }}</div>
+            </div>
+            {% endfor %}
+        </div>
+        {% if social_proof.review_summary %}
+        <div class="review-summary">⭐ {{ social_proof.review_summary }}</div>
+        {% endif %}
+    </div>
+</div>
+{% endif %}
+
+<!-- Supporting Visuals -->
+{% if photo_urls.supporting %}
+<div class="photo-section">
+    <img src="{{ photo_urls.supporting }}"
+         alt="{{ image_guidance.supporting_sections or 'Our team' }}"
+         loading="lazy">
+</div>
+{% elif image_guidance.supporting_sections %}
+<div class="photo-placeholder">
+    <div class="container">
+        <div style="background: #e5e7eb; border: 1px dashed #9ca3af; padding: 40px; border-radius: 8px;">
+            <div style="font-size: 48px; margin-bottom: 16px;">🎯</div>
+            <h3 style="margin: 0 0 8px 0; color: #374151;">Additional Visuals</h3>
+            <p style="color: #6b7280; max-width: 600px; margin: 8px auto;">
+                <strong>{{ image_guidance.supporting_sections }}</strong>
+            </p>
+            <p style="margin: 12px auto 0; color: #9ca3af; font-size: 14px;">Add compelling visuals that reinforce your brand and expertise</p>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Final CTA -->
+<div class="final-cta">
+    <div class="container">
+        <h2>{{ final_cta.headline or 'Ready to Get Started?' }}</h2>
+        <p>{{ final_cta.body or '' }}</p>
+        <a href="mailto:hello@smallbusinessessupport.services" class="final-cta-button">{{ final_cta.button_text or 'Contact Us Today' }}</a>
+        {% if final_cta.urgency_line %}
+        <div class="urgency">{{ final_cta.urgency_line }}</div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- "This Could Be Yours" Section -->
+<div class="this-could-be">
+    <div class="container">
+        <h3>This Could Be Yours</h3>
+        <p>We built this page to show you what a professional online presence looks like. With the right strategy and tools, your business can stand out online and attract more customers.</p>
+        <a href="mailto:hello@smallbusinessessupport.services?subject=Website%20Inquiry%20-%20{{ business_name | urlencode }}">Let's talk about your website →</a>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer>
+    © {{ now.year }} {{ business_name }} | Demo page by <strong>Small Business Support Services</strong>
+</footer>
+
+</body>
+</html>

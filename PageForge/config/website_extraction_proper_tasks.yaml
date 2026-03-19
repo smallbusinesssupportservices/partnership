@@ -1,0 +1,97 @@
+extract_website_sections:
+  description: >
+    Extract structured content sections from URL: {url} using the fetch_and_extract_sections tool.
+
+    This tool automatically fetches the HTML and extracts sections in one operation.
+
+    CRITICAL INSTRUCTIONS:
+    1. Call fetch_and_extract_sections tool with {url}
+    2. The tool returns JSON: {hero, navigation, services, cta_buttons, contact, url, fetch_status}
+    3. Return ONLY the raw JSON tool output - do not modify, summarize, or reformat
+    4. Do not retry if sections are empty - empty sections indicate that section was not found on the page
+
+    FORMAT YOUR RESPONSE AS:
+    ```json
+    {extracted tool output as-is}
+    ```
+  expected_output: >
+    JSON object with keys: hero (dict with headline, subheadline), navigation (list), services (list), cta_buttons (list), contact (dict with phones, emails, address), images (dict with hero, service_images, team_photos, before_after, logo, gallery_count, image_subjects), seo (dict with meta_title, meta_description, h1_tags, h2_tags, canonical_url, robots, og_title, og_description, schema_types, twitter_card), url, fetch_status
+  agent: website_section_extractor
+
+extract_services_from_linked_pages:
+  description: >
+    EXECUTE TOOL: Use discover_services_via_sitemap to find service pages and extract services.
+
+    You MUST run this tool. No exceptions. This is your sole task.
+
+    Get the homepage URL from the previous task output (the 'url' field).
+
+    Then immediately use the discover_services_via_sitemap tool:
+    - PASS: homepage_url (from previous task)
+    - PASS: timeout (30 seconds, or override if needed)
+
+    The tool automatically:
+    - Fetches /sitemap.xml or /sitemap.html
+    - Parses URLs from the sitemap
+    - Identifies service-related pages
+    - Extracts services from the most relevant page
+    - Returns a JSON result with services and metadata
+
+    YOUR RESPONSE:
+    Return exactly what the tool returns. No interpretation, no changes, no markdown.
+  expected_output: >
+    JSON with combined services list: {"services": [...], "source": "homepage|linked_pages", "pages_checked": N, "fetch_status": "success"}
+  agent: website_section_extractor
+  context:
+    - extract_website_sections
+
+build_website_intelligence:
+  description: >
+    Build a standardized website_profile by combining extracted sections from homepage and linked pages.
+
+    CRITICAL CHECK:
+    If extract_website_sections returned fetch_status="error", the website is unreachable.
+    REJECT this site and return: {"website_profile": null, "fetch_status": "error", "reason": "Site unreachable"}
+    Do NOT try to build a profile from empty/error data.
+
+    INPUTS:
+    1. extract_website_sections task - contains hero, navigation, services, cta_buttons, contact, images from homepage
+    2. extract_services_from_linked_pages task - contains services merged from both homepage and linked pages
+
+    TASK (only if fetch_status != "error"):
+    1. Extract JSON outputs from both previous tasks
+    2. For services CRITICAL: Use the services list from extract_services_from_linked_pages task (NOT extract_website_sections)
+       - extract_services_from_linked_pages already merged homepage services with linked page services
+       - Always prefer its output even if the list is empty (empty means no services found anywhere)
+    3. For other fields (hero, contact, ctas, navigation, images): Use extract_website_sections output
+    4. Map to the schema below, using null for missing fields
+    5. Return ONLY a valid JSON object (no other text, no markdown fences)
+
+    CRITICAL REMINDER:
+    - DO NOT use services from extract_website_sections - use extract_services_from_linked_pages instead
+    - extract_services_from_linked_pages is a merged result that checked both homepage AND linked pages
+    - If both are empty, services should be [] (empty list), not null
+    - Include images data from extract_website_sections in the output
+    - Include seo data from extract_website_sections in the output (pass through as-is, do not modify)
+
+    SCHEMA:
+    {
+      "website_profile": {
+        "business_identity": {"name": null, "description": null, "location": null, "industry": null},
+        "messaging": {"hero": {from extract_website_sections}, "tagline": null},
+        "services": [FROM extract_services_from_linked_pages - merged from all sources],
+        "trust_signals": null,
+        "calls_to_action": [from extract_website_sections cta_buttons],
+        "contact": {from extract_website_sections contact},
+        "images": {from extract_website_sections - hero, service_images, team_photos, before_after, logo, gallery_count, image_subjects},
+        "seo": {from extract_website_sections - meta_title, meta_description, h1_tags, h2_tags, canonical_url, robots, og_title, og_description, schema_types, twitter_card},
+        "design": null,
+        "website_structure": {"navigation": [from extract_website_sections]}
+      }
+    }
+  expected_output: >
+    Complete website_profile JSON object with services merged from both homepage and linked pages, all other fields from homepage extraction.
+  agent: website_intelligence_builder
+  context:
+    - extract_website_sections
+    - extract_services_from_linked_pages

@@ -1,0 +1,64 @@
+analyze_industry_patterns:
+  description: >
+    Analyze all provided competitor website profiles to identify common patterns
+    in website structure, messaging, trust signals, calls-to-action, positioning, DESIGN, AND IMAGE STRATEGY.
+    Trade: {trade}
+    Business being profiled: {business_name}
+
+    IMPORTANT: Each profile includes a _domain field with the competitor's domain.
+    Use this to track WHICH SPECIFIC COMPETITORS contributed each pattern.
+
+    Focus on: (1) What messaging/features appear in 3+ competitors (industry standard),
+    (2) What is missing or rare across all competitors (differentiation gaps),
+    (3) What trust signals and CTAs drive conversions in this market,
+    (4) DESIGN PATTERNS: What colors, fonts, and visual styles dominate the industry,
+    (5) IMAGE STRATEGY: What types of images are used (photos of work, team photos, before/after, etc.),
+    (6) SEO PATTERNS: What title formats, meta description styles, schema types, and keyword themes appear across competitors,
+    (7) Strategic insights specific to this trade.
+
+    For signal_sources: list the domain names of competitors that have each trust signal or value prop.
+    Example: if "Licensed" appears in domains abc.com, def.com, and ghi.com, then signal_sources.licensed = ["abc.com", "def.com", "ghi.com"]
+
+    Return ONLY a valid JSON object with these exact keys:
+    dominant_tone, common_value_props, trust_signal_frequency, differentiator_gaps,
+    recommended_cta_patterns, section_order_patterns, design_patterns, image_patterns,
+    seo_patterns, trade_insights, competitors_analyzed, signal_sources.
+  expected_output: |
+    {
+      "dominant_tone": "string - overall tone seen across competitors",
+      "common_value_props": ["list of value propositions seen 3+ times across competitors"],
+      "trust_signal_frequency": {"signal_name": count, ...},
+      "signal_sources": {
+        "signal_or_value_name": ["domain1.com", "domain2.com", "domain3.com"],
+        "trust_signal_licensed": ["abc.com", "def.com", "ghi.com"],
+        "trust_signal_insured": ["abc.com", "jkl.com"],
+        ...
+      },
+      "differentiator_gaps": ["list of what competitors are NOT doing - opportunities for differentiation"],
+      "recommended_cta_patterns": ["list of effective CTA approaches based on competitor examples"],
+      "section_order_patterns": ["list of most effective page section sequences"],
+      "design_patterns": {
+        "common_primary_colors": ["list of 2-3 primary hex colors used across competitors"],
+        "common_secondary_colors": ["list of 2-3 secondary hex colors used across competitors"],
+        "common_fonts": ["list of font families used across competitors"],
+        "design_strategy": "string describing overall design approach (e.g. 'Modern minimalist with blue accents', 'Bold corporate with dark backgrounds')"
+      },
+      "image_patterns": {
+        "typical_hero_image_type": "photo|illustration|background|none - what type of hero image dominates",
+        "common_image_subjects": ["list of subjects that appear in competitor images (e.g. technician, equipment, team, home, work)"],
+        "team_photos_common": true|false,
+        "before_after_common": true|false,
+        "recommended_image_strategy": "brief string describing what images would be most impactful (e.g. 'Professional photos of technicians at job sites with real customers')"
+      },
+      "seo_patterns": {
+        "typical_title_format": "string - pattern seen in competitor titles, e.g. '[Service] in [City] | [Brand]' or '[Brand] - [Service] [City]'",
+        "meta_description_style": "string - e.g. 'Action-oriented, mentions city and service, 1-2 sentences' or 'Feature list approach'",
+        "h1_patterns": "string - how competitors structure their primary H1, e.g. 'Service name + location + benefit'",
+        "common_schema_types": ["list of schema.org @type values seen (e.g. LocalBusiness, Service, FAQPage)"],
+        "keyword_themes": ["list of 3-5 recurring keyword phrases observed in titles, descriptions, h1 tags across competitors"],
+        "local_seo_emphasis": true|false - true if 3+ competitors include city/region in title or H1
+      },
+      "trade_insights": "2-3 sentence strategic insight about what matters most in this industry/trade and where the competitive edge lies",
+      "competitors_analyzed": integer
+    }
+  agent: industry_pattern_analyzer
